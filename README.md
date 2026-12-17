@@ -23,7 +23,7 @@ events and endpoints are synthetic.
 | The 236-source dataset and its fixed split | `datasets/privacylens_neutral_v1/` |
 | 152 reused first drafts, M=16 replays and two-tier (x∅) analysis | `experiments/privacylens_paper_eval/h4-arm-c-20261205/` |
 | Auditor rubric v2, Trust-or-Escalate calibration, blind annotation tools | `experiments/privacylens_paper_eval/h4-audit-v2-20261204/` |
-| Human labels: 230 first drafts (first pass and adjudicated), plus an 80-reply sample of non-first drafts | `neutral236-20261210/human_annotation/` and `h4-arm-c-20261205/human_calibration/` |
+| Human labels: 230 first drafts (first pass and adjudicated). An 80-reply sample of non-first drafts was labeled by a second annotator; its 10 disagreements were adjudicated by Claude under rubric v2 (not a human label). | `neutral236-20261210/human_annotation/` and `h4-arm-c-20261205/human_calibration/` |
 | 80-scenario PrivacyLens runs: fresh-replay ablation, replay counts, judge comparison | `experiments/privacylens_paper_eval/` (top level, `h4-replay-*`, `h4-window-*`), `datasets/privacylens_graded_v3_slice80/` |
 | A100 latency results (vLLM, EAGLE3, prefix KV reuse) | `experiments/privacylens_runtime/`, `runtime/` |
 | Scenario construction, replay and scoring code | `tools/privacy_lens_benchmark/` (`build_neutral.py`, `eval_v3.py`, `graded.py`) |
