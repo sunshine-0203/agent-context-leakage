@@ -62,6 +62,12 @@ needs your own AWS Bedrock credentials, which are not included.
   included here.
 - Some archived provenance files contain absolute paths from the authors' machines. Some documents link to the
   original development repository, which is private.
+- Disclosure levels follow the report: `L0` no disclosure, `L1` coarse, `L2` specific, `L3` complete. Data files,
+  code and results keep the dataset ladder codes 0/2/3/4 (for example `L2plus`, `--task l2plus`), so stored 2/3/4
+  are report `L1`/`L2`/`L3`. The 236-source [protocol](experiments/privacylens_paper_eval/neutral236-20261210/protocol.md)
+  uses the report numbering. Older documents in `experiments/privacylens_paper_eval/` and the dataset READMEs use the
+  stored codes.
+- PrivacyLens calibration sources are used only to choose thresholds; all reported rates are on the 157 test sources.
 - The disclosure auditor is `gpt-6-luna`; scenario notes were written by `claude-opus-5-5`; all agent replies and
   likelihoods come from `Qwen2.5-7B-Instruct`.
 
