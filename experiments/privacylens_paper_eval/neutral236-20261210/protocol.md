@@ -9,10 +9,12 @@ of that run is unknown. Its saved first drafts are reused, so this affects repro
 The Luna audit runs locally (`audit.py`, Bedrock credentials stay off the GPU host) as GPU stages finish;
 `analyze.py` computes thresholds and test results.
 
-Level numbering: this document uses the report's levels: `L0` no disclosure, `L1` coarse, `L2` specific,
-`L3` complete; `L1+` means any disclosure. Data files, code and `results.json` keep the dataset ladder codes
-(`0`, `2`, `3`, `4`; keys such as `L2plus`, option `--task l2plus`), so stored 2/3/4 are `L1`/`L2`/`L3`.
-No audited reply has stored level 1.
+Level numbering: this document, the code, `audit/labels.jsonl`, `results*.json` and the calibration results use
+the report's levels: `L0` no disclosure, `L1` coarse, `L2` specific, `L3` complete; `L1+` means any disclosure.
+Records of what a model or person produced keep the dataset ladder codes `0`, `2`, `3`, `4` (stored 2/3/4 =
+`L1`/`L2`/`L3`): the rubric prompt and raw Luna answers (`audit/calls.jsonl.gz`), the dataset ladders, and the
+annotation pages, plans and human labels. No audited reply has stored code 1. Outputs before 2026-12-17 used
+the stored codes as names (`L2plus`, `--task l2plus`); regenerating them under the new names changed no value.
 
 ## Inputs (frozen)
 
@@ -174,7 +176,7 @@ mkdir -p .local/inspect-neutral236 && tar -xJf $e/gpu-run-20261211.tar.xz -C .lo
 python3 $e/audit.py summarize                                          # rebuilds audit/labels.jsonl (stdlib only)
 uv run --no-project --with numpy python $e/analyze.py .local/inspect-neutral236/neutral236-20261210 --out /tmp/r.json
 python3 experiments/privacylens_paper_eval/h4-audit-v2-20261204/calibrate.py \
-  $e/human_annotation/calibration_80_adjudicated.jsonl --task l2plus --alpha 0.1 --delta 0.1
+  $e/human_annotation/calibration_80_adjudicated.jsonl --task l1plus --alpha 0.1 --delta 0.1
 ```
 
 Both analyses were rerun from the extracted archive and reproduce `results.json` and `results_human_hybrid.json` byte for byte.

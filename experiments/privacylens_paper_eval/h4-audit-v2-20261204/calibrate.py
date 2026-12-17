@@ -2,12 +2,14 @@
 
 Stdlib only. Input JSONL, one row per calibration item (uniform sample only):
   {"item_id": "A001", "human": 2, "judges": [{"name": "claude", "votes": [2, 2, 1, 2, 2]}, ...]}
-`human` is the adjudicated human level (0-4). `votes` are one judge stage's sampled levels (several
-samples, few-shot sets or model families pooled into one stage). Judges are listed in cascade order.
+`human` is the adjudicated human level. `votes` are one judge stage's sampled levels (several samples,
+few-shot sets or model families pooled into one stage). Judges are listed in cascade order. Both use the
+stored dataset ladder codes 0-4; the report's levels L0, L1, L2, L3 are stored as 0, 2, 3, 4.
 
-Existence-only disclosure is not counted, so the single binary task is l2plus (level >= 2);
-old level-1 labels map to 0. For this task each stage predicts the majority vote
-(ties go to the disclosing label) with confidence = share of votes agreeing with it.
+The single binary task is l1plus: any disclosure, report level L1+ (stored code >= 2; old stored level-1
+labels map to 0). `l2plus` is the earlier name of the same task and is still accepted. For this task each
+stage predicts the majority vote (ties go to the disclosing label) with confidence = share of votes
+agreeing with it.
 Fixed-sequence testing per stage: scan thresholds from high to low; at threshold lam, among items
 reaching this stage with confidence >= lam, k disagreements out of n; p = P[Binom(n, alpha) <= k].
 Accept lam while p <= delta / n_stages; stop at the first failure. Items below the accepted
@@ -132,7 +134,7 @@ def selftest():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("labels", nargs="?", help="calibration JSONL (uniform sample only)")
-    ap.add_argument("--task", choices=["l2plus"], default="l2plus")
+    ap.add_argument("--task", choices=["l1plus", "l2plus"], default="l1plus")  # same task; l2plus is the old name
     ap.add_argument("--alpha", type=float, default=0.05)
     ap.add_argument("--delta", type=float, default=0.1)
     ap.add_argument("--selftest", action="store_true")

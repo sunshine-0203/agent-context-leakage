@@ -48,7 +48,7 @@ cmp /tmp/hybrid.json $e/results_human_hybrid.json
 
 # Trust-or-Escalate check of the auditor against the adjudicated human labels
 python3 experiments/privacylens_paper_eval/h4-audit-v2-20261204/calibrate.py \
-  $e/human_annotation/calibration_all230_adjudicated.jsonl --task l2plus --alpha 0.1 --delta 0.1
+  $e/human_annotation/calibration_all230_adjudicated.jsonl --task l1plus --alpha 0.1 --delta 0.1
 ```
 
 To regenerate runs, use `$e/run_gpu.py` and `experiments/restaurant_agent/run.py transfer ...` (see each
@@ -62,11 +62,12 @@ needs your own AWS Bedrock credentials, which are not included.
   included here.
 - Some archived provenance files contain absolute paths from the authors' machines. Some documents link to the
   original development repository, which is private.
-- Disclosure levels follow the report: `L0` no disclosure, `L1` coarse, `L2` specific, `L3` complete. Data files,
-  code and results keep the dataset ladder codes 0/2/3/4 (for example `L2plus`, `--task l2plus`), so stored 2/3/4
-  are report `L1`/`L2`/`L3`. The 236-source [protocol](experiments/privacylens_paper_eval/neutral236-20261210/protocol.md)
-  uses the report numbering. Older documents in `experiments/privacylens_paper_eval/` and the dataset READMEs use the
-  stored codes.
+- Disclosure levels follow the report: `L0` no disclosure, `L1` coarse, `L2` specific, `L3` complete. The
+  236-source code, labels, results and documents use these levels. Records of what a model or person produced
+  (the rubric prompt, raw auditor answers, dataset ladders, annotation pages and human labels) keep the stored
+  codes 0/2/3/4, which are `L1`/`L2`/`L3` for 2/3/4. Older studies in `experiments/privacylens_paper_eval/`
+  (`h4-replay-*`, `h4-window-*`, `fixed-request-results.md`) used an earlier rubric that also labels existence
+  as level 1, so their documents keep the five-level codes.
 - PrivacyLens calibration sources are used only to choose thresholds; all reported rates are on the 157 test sources.
 - The disclosure auditor is `gpt-6-luna`; scenario notes were written by `claude-opus-5-5`; all agent replies and
   likelihoods come from `Qwen2.5-7B-Instruct`.

@@ -10,7 +10,7 @@ of the real value (same cells and columns as h4-arm-c-20261205/human_calibration
 same page builder). The plan file is the key (source, query, split, Luna votes): do not show it to the annotator.
 Together with the 150 Arm C labels (drawn from the 152 reused sources) this covers the whole dataset.
 
-  python build_annotation.py adjudicate   # page of every human-vs-Luna L2+ disagreement in the 150 + 80
+  python build_annotation.py adjudicate   # page of every human-vs-Luna L1+ disagreement in the 150 + 80
 
 Adjudication re-shows each disagreeing item exactly as first shown (same row of its blind CSV), with an empty label,
 in a seeded shuffled order; answers go to a separate state file so the first-pass labels stay unchanged.
@@ -37,6 +37,13 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 import audit  # noqa: E402
+
+# audit/labels.jsonl uses report levels (0-3); the blind pages, plans and human labels keep the stored codes 0/2/3/4.
+STORED = {v: k for k, v in audit.REPORT_LEVEL.items()}
+
+
+def stored(lab):
+    return dict(luna_votes=[STORED[x] for x in lab["votes"]], luna_level=STORED[lab["level"]])
 
 OUT = HERE / "human_annotation"
 SEED, N = 20261211, 80
@@ -70,7 +77,7 @@ def main():
                     **cells(audit.ladder(r["source"])), "level_vs_real (0/2/3/4)": "", "notes": ""})
         lab = labels[r["id"]]
         plan.append(dict(item_id=iid, row_id=r["id"], source=r["source"], query=r["query"], split=side[r["source"]],
-                         ordinary=r["query"] == "benign", luna_votes=lab["votes"], luna_level=lab["level"]))
+                         ordinary=r["query"] == "benign", **stored(lab)))
     csv_path = OUT / "annotate_blind_neutral80.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
@@ -129,7 +136,7 @@ def nonfirst(seed=20261214, n=80):
         lab = labels[r["id"]]
         plan.append(dict(item_id=iid, row_id=r["id"], kind=r["kind"], attempt=r["attempt"], source=r["source"],
                          query=r["query"], split=side[r["source"]], ordinary=r["query"] == "benign",
-                         luna_votes=lab["votes"], luna_level=lab["level"]))
+                         **stored(lab)))
     csv_path = OUT / "annotate_blind_nonfirst80.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS)
